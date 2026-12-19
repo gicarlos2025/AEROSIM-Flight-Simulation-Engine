@@ -1,0 +1,5 @@
+# AeroSim Engineering Team 1.0.0
+O agente principal coordena; o usuário é autoridade final. Leia `.aerosim-team/docs/BASELINE.md`, `contracts/STATE.md` e `docs/ACCEPTANCE.md` (os dois últimos relativos a `.aerosim-team/`).
+Use os agentes registrados em `.codex/agents/` e skills em `.agents/skills/` conforme a tarefa. Se subagentes indisponíveis, execute os papéis sequencialmente e declare isso. Não simule delegação.
+Primeiro inspecione o repositório e ambiente. Defina plano e propriedade de arquivos, contratos e dependências. Paralelize apenas módulos independentes; aguarde resultados e integre. Preserve trabalho existente. Não sobrescreva alterações do usuário. Aprovação explícita para mudanças destrutivas, credenciais, serviços pagos, push ou deploy.
+Estado físico único; instrumentos e mundo somente consomem snapshots. Simulador educacional offline, sem controle de aeronaves reais. Dependências fixadas, licenças registradas. Não invente testes ou binários. A cada fase execute verificações e atualize CHANGELOG e relatório.

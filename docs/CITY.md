@@ -1,0 +1,15 @@
+# Cidade costeira procedural
+
+Recursos originais inspirados nas fotografias fornecidas: bairros junto à costa, grupos de torres com faixas cianas, janelas âmbar e avenidas iluminadas. Não são reproduções cartográficas nem fotos usadas como textura. Nenhuma dependência externa ou novo download.
+
+`generateCityLayout(profile)` retorna prédios e segmentos de ruas em SI/NED. Região: norte -6200 a 35000 m; leste 60 a 5000 m. A extensão acompanha o percurso inicial até a noite aos 240 s. O aeroporto é reservado em |north|<1950 e east<380. Prédios e ruas usam terrainHeight; não há geometria sobre a água a oeste de east=-140. `cityFootprintContains` permite ao mundo excluir vegetação dentro dos bairros.
+
+Low/medium/high usam 1500/3000/5000 blocos. A escolha é determinística e low é subconjunto de medium, que é subconjunto de high; cinco centros de torres têm prioridade para manter skyline em cada trecho. IDs e uma função inteira repetível definem características, sem Math.random. As fachadas variam por instância. As bases dos prédios usam a maior elevação dos quatro cantos para evitar penetração do corpo no terreno; em encostas pode haver espaço abaixo de parte da fundação, simplificação visual.
+
+Cidade usa quatro draw calls principais: prédios instanciados, faixas dos topos, ruas instanciadas e pontos de iluminação (variação depende de culling). As janelas são máscaras procedurais no fragment shader do MeshStandardMaterial com intensidade controlada por EnvironmentSample.cityLights. Derivadas suavizam padrões subpixel distantes. Não existem luzes dinâmicas individuais, sombras, bloom nem texturas de fachada. Pontos de vias são emissivos aditivos e faixas de topo usam MeshBasicMaterial.
+
+`CityScenery(scene)` expõe setQuality(profile), update(environment,north,east), dispose(). Recursos são reutilizados por frame; mudança de perfil descarta apenas geometrias anteriores. Dispose remove objetos e libera materiais/geometrias. A cidade é regional fixa, sem streaming. Pontos e ruas em todos os perfis preservam o traçado noturno. Colisão com prédios e hidrodinâmica não estão implementadas: a física continua usando somente a elevação do terreno.
+
+Testes sugeridos para QA: limites e reserva de aeroporto, nenhum prédio cruza costa, repetibilidade e subsets por ID, finitude das dimensões/elevações, transição de cityLights e pausa via tempo de snapshot, draw calls e descarte após mudanças de perfil. Verificações realmente executadas serão reportadas ao coordenador; esta lista não declara aprovação.
+
+Verificações executadas nesta implementação: `npm.cmd run typecheck` saiu 1 somente por integração incompleta em world.ts (fallback-scenery ainda ausente e referência antiga clouds), sem erro em city.ts/city-layout.ts. Inspeção executável Node 26 com stripTypeScriptTypes dos módulos puros saiu 0: contagens 1500/3000/5000, 4288 segmentos viários em cada perfil, 355 torres; posições/dimensões finitas, distância da costa e da pista, identidade de cache e subsets por ID aprovados. Renderização real do shader e comportamento visual dependem da revisão de navegador após integração.
